@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell" data-theme="light">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Weather Dashboard</p>
+        <h1>Real-Time Weather Information</h1>
+        <p class="hero-text">
+          Search city weather, view live forecasts, recent searches, and toggle dark mode for a modern weather experience.
+        </p>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <span class="theme-icon">🌙</span>
+        <span class="theme-text">Dark Mode</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="search-panel" aria-labelledby="search-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="search-heading">Search Weather by City</h2>
+            <p class="section-copy">Enter a city and get the latest weather details instantly.</p>
+          </div>
+        </div>
+
+        <div class="search-form" role="search">
+          <label for="city-input" class="visually-hidden">City name</label>
+          <div class="input-group">
+            <span class="input-icon" aria-hidden="true">🔍</span>
+            <input id="city-input" type="text" placeholder="e.g. Chennai, London, Tokyo" autocomplete="off" aria-label="City name" />
+          </div>
+          <button id="search-button" class="button primary">Search</button>
+        </div>
+
+        <div class="quick-cities" aria-label="Example cities">
+          <button class="chip">Chennai</button>
+          <button class="chip">Madurai</button>
+          <button class="chip">Coimbatore</button>
+          <button class="chip">Mumbai</button>
+          <button class="chip">London</button>
+          <button class="chip">Tokyo</button>
+        </div>
+
+        <div id="recent-searches" class="recent-searches" aria-label="Recent city searches"></div>
+      </section>
+
+      <section class="dashboard-grid" aria-live="polite" aria-atomic="true">
+        <div id="loader" class="loader-card hidden" role="status" aria-live="polite">
+          <div class="spinner"></div>
+          <p>Loading weather data...</p>
+        </div>
+
+        <div id="error-card" class="error-card hidden" role="alert"></div>
+
+        <article id="weather-card" class="weather-card hidden">
+          <div class="weather-top">
+            <div>
+              <p class="weather-label">Current Weather</p>
+              <h2 id="location-name">City, Country</h2>
+              <p id="weather-condition" class="weather-condition">Clear skies</p>
+            </div>
+            <div class="weather-metric">
+              <img id="weather-icon" src="" alt="Weather icon" />
+              <p id="temperature" class="temperature">--°C</p>
+            </div>
+          </div>
+
+          <div class="weather-details-grid">
+            <div class="detail-card">
+              <p>Feels Like</p>
+              <strong id="feels-like">--°C</strong>
+            </div>
+            <div class="detail-card">
+              <p>Humidity</p>
+              <strong id="humidity">--%</strong>
+            </div>
+            <div class="detail-card">
+              <p>Pressure</p>
+              <strong id="pressure">-- hPa</strong>
+            </div>
+            <div class="detail-card">
+              <p>Wind Speed</p>
+              <strong id="wind-speed">-- m/s</strong>
+            </div>
+            <div class="detail-card">
+              <p>Visibility</p>
+              <strong id="visibility">-- km</strong>
+            </div>
+          </div>
+
+          <div class="location-meta card-surface">
+            <p class="weather-label">Location Details</p>
+            <div class="meta-grid">
+              <div>
+                <span>City</span>
+                <strong id="city-name">--</strong>
+              </div>
+              <div>
+                <span>Country</span>
+                <strong id="country-name">--</strong>
+              </div>
+              <div>
+                <span>Latitude</span>
+                <strong id="latitude">--</strong>
+              </div>
+              <div>
+                <span>Longitude</span>
+                <strong id="longitude">--</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <aside id="forecast-panel" class="forecast-panel hidden" aria-label="Five day forecast"></aside>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <p>Weather data powered by OpenWeatherMap. Dark mode preference is saved locally.</p>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
